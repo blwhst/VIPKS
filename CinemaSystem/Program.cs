@@ -1,9 +1,12 @@
+using Microsoft.EntityFrameworkCore;
 using CinemaSystem.Data;
 using CinemaSystem.Modules;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddSingleton<DatabaseAccess>();
+var connectionString = builder.Configuration.GetConnectionString("PostgreSqlConnection");
+builder.Services.AddDbContext<CinemaDbContext>(options => options.UseNpgsql(connectionString));
+builder.Services.AddScoped<DatabaseAccess>();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
